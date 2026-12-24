@@ -1,0 +1,346 @@
+% Closed factors of morphic words and two questions of Parshina and Postic. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Closed factors of morphic words and two questions of Parshina and Postic}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{question}{Question}
+
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Closed factors of morphic words]{Closed factors of morphic words\\ and two questions of Parshina and Postic}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{68R15, 11B85, 37B10}
+\keywords{closed word, closed complexity, morphic word, return word, paperfolding word, piecewise syndetic set}
+
+\begin{document}
+
+\begin{abstract}
+A finite word is closed if it is a letter or has a border that occurs in it exactly twice. Let $\Cl_x(n)$ be the
+number of closed factors of length $n$ of an infinite word $x$. Parshina and Postic proved that
+$\limsup_{n\in S}\Cl_x(n)=\infty$ for every aperiodic word $x$ and every syndetic set $S$. They asked whether for
+every $k$ there is an aperiodic pure morphic word $x$ with $\liminf\Cl_x(n)=k$, and whether their theorem remains true
+for piecewise syndetic sets $S$. We show that the answer to the first question is yes. The cases $k=0$ and $k=1$ were
+known. For $k\ge1$ we use the fixed point of $a\mapsto ab_1ab_2a\cdots b_ka$, $b_i\mapsto b_i^T$ with $T\ge2k+3$. On
+arbitrarily long intervals of lengths $n$ it has at most $2k$ closed factors, so the answer to the second question is
+no. This negative answer is already contained in a theorem on the paperfolding word that Schaeffer and Shallit proved
+by machine in 2016. For the part that is needed we give a short proof without a computer.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Closed words}
+
+A \emph{border} of a finite word $w$ is a non-empty word that is shorter than $w$ and is both a prefix and a suffix of
+$w$. The word $w$ is \emph{closed} if it has length $1$ or a border that occurs in $w$ exactly twice, and \emph{open}
+otherwise. These terms go back to Fici \cite{Fici}. Every border of $w$ is a prefix of every longer border, so longer
+borders do not occur more often than shorter ones. Hence a word of length at least $2$ is closed if and only if its longest
+border occurs in it exactly twice. Three examples from \cite{PP}: the word $abaaaab$ is closed, because its longest border
+$ab$ occurs only at the two ends. The word $aabaaa$ is open, because its longest border $aa$ occurs three times, and
+$aabab$ is open, because it has no border.
+
+\subsection{The questions}
+
+For an infinite word $x$ over a finite alphabet let $\Cl_x(n)$ be the number of different closed factors of $x$ of length
+$n$. The word $x$ is \emph{aperiodic} if it is not of the form $uvvv\cdots$ with finite words $u$ and $v$. It is \emph{pure
+morphic} if it is the limit of the words $f^m(a)$ for a letter $a$ and a morphism $f$ such that $f(a)$ begins with $a$ and
+the length of $f^m(a)$ tends to infinity. Then $f(x)=x$.
+
+A set $S$ of positive integers is \emph{syndetic} if there is a number $d$ such that any $d$ consecutive positive integers
+include an element of $S$. It is \emph{thick} if it contains arbitrarily long blocks of consecutive integers, and
+\emph{piecewise syndetic} if it is the intersection of a syndetic set and a thick set. Since the set $\NN$ of all positive
+integers is syndetic, every thick set is piecewise syndetic.
+
+Parshina and Postic \cite[Theorem 1$'$]{PP} proved that $x$ is aperiodic if and only if
+$\limsup_{n\in S}\Cl_x(n)=+\infty$ for every syndetic set $S$. They ended their paper with two questions, which we quote
+word for word.
+
+\begin{question}[{\cite[Section 5]{PP}}]\label{q:one}
+For any $k\in\NN$, is it possible to find an aperiodic pure morphic word $x$ such that $\liminf\Cl_x(n)=k$?
+\end{question}
+
+\begin{question}[{\cite[Section 5]{PP}}]\label{q:two}
+Is it true that, for any aperiodic word $x$ and any piecewise syndetic set $S$, $\limsup_{n\in S}\Cl_x(n)=+\infty$?
+\end{question}
+
+\subsection{What was known}
+
+If $x$ is a Sturmian word or, more generally, an Arnoux-Rauzy word, then $\liminf\Cl_x(n)=+\infty$ by a theorem of Parshina and
+Zamboni \cite{PZ}. Other words behave differently. Let $p$ be the paperfolding word, see Section~\ref{sec:paperfolding}. Schaeffer
+and Shallit \cite[Theorem 1(c) and Figure 1]{SS} found an automaton with $11$ states that accepts the binary expansion of $n$ if
+and only if $p$ has a closed factor of length $n$. They proved this by machine, with the program Walnut. Their theorem also contains
+the answer to Question~\ref{q:two}, see the remark after Theorem~\ref{thm:pq}. The word $p$ is the image of a pure morphic word $q$
+on four letters under a map of the letters, and Parshina and Zamboni remarked at the end of \cite[Section 2]{PZ} that all factors of
+$q$ whose length is a power of $2$ are open. So $q$ is an aperiodic pure morphic word with $\liminf\Cl_q(n)=0$, and the case $k=0$
+was known.
+
+The case $k=1$ was known, too. For the Cantor word, the fixed point of $a\mapsto aba$, $b\mapsto bbb$, Parshina and Postic
+\cite[Section 5]{PP} state without proof that the lower limit is $1$, and that $1$ is the value for every $n=7\cdot3^m+1$. This
+example led them to Question~\ref{q:one}.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:main}
+Let $k\ge1$ and $T\ge2k+3$ be integers, and let $x$ be the fixed point, beginning with $a$, of the morphism
+\[
+  f(a)=ab_1ab_2a\cdots ab_ka,\qquad f(b_i)=b_i^T\quad(1\le i\le k)
+\]
+on the $k+1$ letters $a,b_1,\dots,b_k$. For $m\ge1$ let $L_m$ be the length of $f^m(a)$, and let
+$I_m=\{n\in\NN: L_m+2T^{m-1}<n\le T^m\}$. Then $x$ is aperiodic, and the following holds.
+\begin{enumerate}
+\item[(a)] $\Cl_x(n)\ge k$ for every $n\ge1$.
+\item[(b)] If $n\in I_m$, then $\Cl_x(n)=k$ if $n-L_m$ is odd, and $\Cl_x(n)\le2k$ if $n-L_m$ is even.
+\item[(c)] For $m\ge2$ the set $I_m$ consists of at least $2(k+1)T^{m-2}$ consecutive integers.
+\end{enumerate}
+\end{theorem}
+
+For example, let $k=1$, $T=5$ and $b=b_1$. Then
+$x=aba\,b^5\,aba\,b^{25}\,\allowbreak aba\,b^5\,aba\,b^{125}\cdots$, $L_2=11$ and $I_2=\{22,23,24,25\}$. The only closed factor of length $22$ is
+$b^{22}$, and those of length $23$ are $b^{23}$ and $b^6\,(aba\,b^5\,aba)\,b^6$.
+
+\begin{corollary}\label{cor:answers}
+The answer to Question~\ref{q:one} is yes for every $k\ge1$. The answer to Question~\ref{q:two} is no: if $x$ is the word
+of Theorem~\ref{thm:main} and $S$ is the union of the sets $I_m$ with $m\ge2$, then $S$ is thick and $\Cl_x(n)\le2k$ for all
+$n\in S$.
+\end{corollary}
+
+\begin{proof}
+For $m\ge2$ the set $I_m$ consists of at least $2(k+1)T^{m-2}\ge4$ consecutive integers. So $S$ is thick, and by (b) there are
+infinitely many $n$ with $\Cl_x(n)=k$. Together with (a) this gives $\liminf\Cl_x(n)=k$.
+\end{proof}
+
+Now let $q$ be the fixed point, beginning with $A$, of the morphism
+\begin{equation}\label{eq:g}
+  g(A)=AB,\quad g(B)=CB,\quad g(C)=AD,\quad g(D)=CD.
+\end{equation}
+Up to the names of the letters this is the word of Parshina and Zamboni mentioned above.
+
+\begin{theorem}\label{thm:pq}
+Let $n\ge2$, and let $2^j$ be the largest power of $2$ with $2^j\le n$.
+\begin{enumerate}
+\item[(a)] If $q$ has a closed factor of length $n$, then $n>2^j+2^{j-4}$.
+\item[(b)] If $n\ge71$ and the paperfolding word $p$ has a closed factor of length $n$, then $n>2^j+2^{j-4}$.
+\end{enumerate}
+\end{theorem}
+
+So for $j\ge7$ all factors of $p$ and of $q$ with a length $n$ in the interval $2^j\le n\le2^j+2^{j-4}$ are open. The union of
+these intervals is a thick set, so $p$ and $q$ also show that the answer to Question~\ref{q:two} is no. For $p$ this follows at once
+from the theorem of Schaeffer and Shallit, which is older than the question: the automaton in \cite[Figure 1]{SS} rejects $n=18$, the
+numbers $n$ with $2^j\le n\le2^j+2^{j-4}$ and $j\ge5$, and no others. We add a proof that can be checked without a computer.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+Let $x_m=f^m(a)$. Then $x_0=a$, and for $m\ge1$
+\begin{equation}\label{eq:xm}
+  x_m=f^{m-1}(ab_1a\cdots ab_ka)
+     =x_{m-1}\,b_1^{T^{m-1}}\,x_{m-1}\,b_2^{T^{m-1}}\,x_{m-1}\cdots x_{m-1}\,b_k^{T^{m-1}}\,x_{m-1}.
+\end{equation}
+Hence $L_m=(k+1)L_{m-1}+kT^{m-1}$ for $m\ge1$, where $L_0=1$. Every $x_m$ is a prefix of $x$, and it begins and ends with $a$. By a
+\emph{run} of a word we mean a maximal block of letters different from $a$. By \eqref{eq:xm} and induction on $m$, no two letters
+$a$ are neighbors in $x_m$, and every run of $x_m$ is a power $b_i^{T^e}$ of a single letter with $0\le e<m$. So
+$x=aR_1aR_2aR_3\cdots$, where every run $R_j$ is a power $b_i^{T^e}$ with $e\ge0$. Since $f^m(x)=x$, we get
+\begin{equation}\label{eq:blocks}
+  x=x_m\,B_1\,x_m\,B_2\,x_m\,B_3\cdots,
+\end{equation}
+where every $B_j=f^m(R_j)$ is a power of a single letter $b_i$ and has length at least $T^m$.
+
+\medskip
+\emph{The word $x$ is aperiodic.} It contains the letter $a$ infinitely often. If it were equal to $uvvv\cdots$, then $v$ would
+contain $a$, and no run of $x$ would be longer than $|u|+|v|$. But $x$ contains the runs $b_1^{T^{m-1}}$ for all $m\ge1$.
+
+\medskip
+\emph{Proof of (a).} By \eqref{eq:xm} the word $b_i^n$ is a factor of $x$ for all $i$ and $n$. It is closed, because for $n\ge2$
+the border $b_i^{n-1}$ occurs in it exactly twice. These are $k$ different closed factors of length $n$.
+
+\medskip
+\emph{Proof of (c).} We show $L_m\le(2k+1)T^{m-1}$ for $m\ge1$. For $m=1$ both sides are $2k+1$. Let $m\ge2$ and let the claim
+be true for $m-1$. Since $2k+1\le T-2$, we have $L_{m-1}\le(T-2)T^{m-2}$, and therefore
+\[
+  L_m\le(k+1)(T-2)T^{m-2}+kT^{m-1}=(2k+1)T^{m-1}-2(k+1)T^{m-2}.
+\]
+This proves the claim, and it also gives $L_m+2T^{m-1}\le T^m-2(k+1)T^{m-2}$ for $m\ge2$, because $2k+3\le T$.
+
+\medskip
+\emph{Proof of (b).} Let $n\in I_m$, and let $w$ be a closed factor of $x$ of length $n$ that is not a power of one of the
+letters $b_i$. Since $n\le T^m\le|B_j|$ for all $j$, the word $w$ cannot contain a whole word $B_j$ and a letter on each side of
+it. So $w$ meets exactly one of the words $x_m$ in \eqref{eq:blocks}, and $w=b_i^s\,v\,b_j^{s'}$ with $s,s'\ge0$, where $v$ is a
+non-empty factor of $x_m$. If $s>0$, then $v$ is a prefix of $x_m$, and if $s'>0$, then $v$ is a suffix of $x_m$.
+We have $s+s'=n-|v|\ge n-L_m>2T^{m-1}$. The reversal of a closed word is closed, and in what follows we use only that $x_m$
+begins and ends with $a$ and that its runs are not longer than $T^{m-1}$. So we may assume that $s\ge s'$; otherwise we read all
+words from right to left. Then $s>T^{m-1}$, and $v$ begins with $a$.
+
+Let $u$ be the longest border of $w$. It occurs in $w$ exactly twice, as a prefix and as a suffix. Suppose that $u$ contains the
+letter $a$. Then $u$ begins with $b_i^sa$, and so this word occurs in $w$ at the first place and again at a later place. The later
+occurrence cannot begin among the first $s$ letters of $w$, because then the letter $a$ behind them would be one of its first $s$
+letters, and these are letters $b_i$. So its $s$ letters $b_i$ stand between two letters $a$ of $w$, which belong to $v$. Hence
+they are part of a run of $x_m$. This is impossible, because $s>T^{m-1}$.
+
+So $u=b_i^r$ with $1\le r\le s$. This word occurs $s-r+1$ times in the first $s$ letters of $w$ and once more at the end of $w$,
+behind the last letter $a$. Since there are exactly two occurrences, $r=s$, and $w$ ends with $b_i^s$. If $s'$ were $0$, then
+these $s>T^{m-1}$ letters would be part of a run of $x_m$, which is impossible. So $s'>0$, and $v$ is a suffix of $x_m$ and ends with
+$a$. It follows that $j=i$ and $s'\ge s$, and therefore $s'=s$. Since $s$ and $s'$ are positive, $v=x_m$. We have shown that
+$w=b_i^s\,x_m\,b_i^s$ and $n=L_m+2s$.
+
+If $n-L_m$ is odd, then there is no such $w$. If $n-L_m$ is even, then there is at most one for every $i$. In both cases the $k$
+powers $b_i^n$ are the other closed factors of length $n$. This proves (b). \qed
+
+\section{The paperfolding word}\label{sec:paperfolding}
+
+In this section the places of an infinite word are numbered $0,1,2,\dots$. The paperfolding word
+$p=p_0p_1p_2\cdots=1101100111001001\cdots$ is defined by
+\begin{equation}\label{eq:p}
+  p_{4t}=1,\qquad p_{4t+2}=0,\qquad p_{2r+1}=p_r .
+\end{equation}
+In \cite{SS} the letters $0$ and $1$ are exchanged, which does not matter for closed factors. Let
+$q=q_0q_1q_2\cdots=ABCBADCB\cdots$ be the fixed point of \eqref{eq:g}. Since $g$ replaces every letter by two letters,
+$q_{2r}q_{2r+1}=g(q_r)$. The first letter of each word $g(c)$ is $A$ or $C$, and the second is $B$ or $D$. So $A$ and $C$ stand
+only at even places of $q$, and $B$ and $D$ only at odd places. With the definition of $g$ we get
+\begin{equation}\label{eq:q}
+  q_{4t}=A,\qquad q_{4t+2}=C,\qquad q_{2r+1}=B\ \text{ if }q_r\in\{A,B\},\qquad q_{2r+1}=D\ \text{ if }q_r\in\{C,D\}.
+\end{equation}
+By \eqref{eq:p} and \eqref{eq:q} the map $A,B\mapsto1$, $C,D\mapsto0$ sends $q$ to $p$. So the letter $q_r$ is determined by $p_r$
+and the parity of $r$.
+
+Since $A$ stands at all places $4t$ of $q=g^m(q)$, the prefix $g^m(A)$ of $q$ occurs in $q$ infinitely often, for every $m$. Hence
+every factor of $q$, and also every factor of $p$, occurs infinitely often. Let $z$ be one of the words $p$ and $q$. If a
+non-empty word $u$ occurs in $z$ at the place $i$, let $d_z(u,i)$ be the smallest $d\ge1$ such that $u$ also occurs at the place
+$i+d$.
+
+\begin{lemma}\label{lem:return}
+Let $n\ge2$. The factor of $z$ of length $n$ at the place $i$ is closed if and only if there is a non-empty word $u$ that occurs in
+$z$ at the place $i$ and satisfies $|u|+d_z(u,i)=n$.
+\end{lemma}
+
+\begin{proof}
+Let $w$ be this factor. If $w$ is closed, let $u$ be a border that occurs in $w$ exactly twice. Then $u$ occurs in $z$ at the
+places $i$ and $i+n-|u|$, but at no place between them. So $d_z(u,i)=n-|u|$. Conversely, let $|u|+d_z(u,i)=n$. Then $u$ is a prefix
+and a suffix of $w$, it is shorter than $w$, and it has no other occurrence in $w$. So $w$ is closed.
+\end{proof}
+
+\begin{lemma}\label{lem:halving}
+Let $U$ be a word with $|U|\ge2$ that occurs in $q$ at the place $i$. Let $V$ be the word that is formed by the letters $q_r$ with
+$i\le2r+1\le i+|U|-1$, and let $r_0$ be the first of these numbers $r$. Then $d_q(U,i)=2\,d_q(V,r_0)$.
+\end{lemma}
+
+\begin{proof}
+We show for $d\ge1$ that $U$ occurs at the place $i+d$ if and only if $d$ is even and $V$ occurs at the place $r_0+d/2$. By
+\eqref{eq:q} every letter of $q$ determines the parity of its place, and $A$ and $C$ determine their places modulo $4$.
+
+Let $U$ occur at the place $i+d$. One of the first two letters of $U$ is $A$ or $C$, so $d$ is divisible by $4$. Let $q_r$ be a
+letter of $V$. Then $q_{2r+1+d}=q_{2r+1}$, and by \eqref{eq:q} the letters $q_{r+d/2}$ and $q_r$ are both in $\{A,B\}$ or both in
+$\{C,D\}$. Since $d/2$ is even, they are equal. So $V$ occurs at the place $r_0+d/2$.
+
+Conversely, let $d=2h$, and let $V$ occur at the place $r_0+h$. Since $V$ is not empty, $h$ is even. By \eqref{eq:q} the letter
+$q_{2r+1}$ depends only on $q_r$, and the letter $q_{2r}$ depends only on the parity of $r$. So all letters of $U$ are repeated at
+the distance $2h=d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pq}(a)]
+Let a non-empty word $U$ occur in $q$ at the place $i$. Let $U_0=U$. As long as $U_t$ has more than one letter, let $U_{t+1}$ be
+the word that belongs to $U_t$ as $V$ belongs to $U$ in Lemma~\ref{lem:halving}. Its length is the number of odd integers among
+$|U_t|$ consecutive integers, so
+\begin{equation}\label{eq:lengths}
+  2|U_{t+1}|-1\le|U_t|\le2|U_{t+1}|+1.
+\end{equation}
+In particular $|U_{t+1}|<|U_t|$. So after some number $s\ge0$ of steps we reach a single letter $U_s$. We claim that
+\begin{equation}\label{eq:s}
+  2^{s-1}<|U|<2^{s+1}.
+\end{equation}
+This is clear for $s=0$. Let $s\ge1$. By \eqref{eq:lengths} we have $|U_t|+1\le2(|U_{t+1}|+1)$, and hence
+$|U|+1\le2^s(|U_s|+1)=2^{s+1}$. Also $|U_t|-1\ge2(|U_{t+1}|-1)$, and hence $|U|-1\ge2^{s-1}(|U_{s-1}|-1)\ge2^{s-1}$.
+
+By Lemma~\ref{lem:halving} we have $d_q(U,i)=2^sd$, where $d$ is the distance from the letter $U_s$, at its place in $q$, to the next
+equal letter. By \eqref{eq:q}, $d=4$ if $U_s$ is $A$ or $C$. If $U_s$ is $B$ or $D$ and stands at the place $2r+1$, then by
+\eqref{eq:q} the number $d/2$ is the distance from the letter $p_r$ to the next equal letter of $p$. Among any four consecutive
+letters of $p$ there are two at even places, and these two are different by \eqref{eq:p}. So $p_r$ is equal to one of the next four
+letters, and $d/2\le4$. We have shown that
+\begin{equation}\label{eq:d}
+  d_q(U,i)=2^sd\quad\text{with}\quad d\in\{2,4,6,8\}.
+\end{equation}
+
+Let $n=|U|+d_q(U,i)$. By \eqref{eq:s} and \eqref{eq:d} we have $2^{s-1}(2d+1)<n<2^{s-1}(2d+4)$. So $n/2^{s-1}$ lies in one of the
+open intervals $(5,8)$, $(9,12)$, $(13,16)$, $(17,20)$. The largest power of $2$ that is not greater than $n$ is $2^{s-1}$ times
+$4$, $8$, $8$, $16$, respectively. So $n$ is greater than this power times $\frac54$, $\frac98$, $\frac{13}8$, $\frac{17}{16}$,
+respectively, and in all cases $n>\frac{17}{16}2^j=2^j+2^{j-4}$. By Lemma~\ref{lem:return} every length $n\ge2$ of a closed factor of
+$q$ is one of these numbers $|U|+d_q(U,i)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pq}(b)]
+We first show: if a word $u$ with $|u|\ge7$ occurs in $p$ at the places $i$ and $i+d$, then $d$ is even. Suppose that $d$ is odd.
+Let $c_1,c_2,c_3,c_4$ be the first, third, fifth and seventh letter of $u$. In the occurrence of $u$ at the even one of the two
+places they stand at consecutive even places, so $c_1=c_3$ and $c_2=c_4$ by \eqref{eq:p}. In the other occurrence they stand at
+consecutive odd places, so by \eqref{eq:p} they are four consecutive letters of $p$. Two of these are at even places, and they are
+different. So $c_1\ne c_3$ or $c_2\ne c_4$, a contradiction.
+
+Now let $w$ be a closed factor of $p$ of length $n\ge71$, at the place $i$. By Lemma~\ref{lem:return} there is a word $u$ at the
+place $i$ of $p$ with $|u|+d_p(u,i)=n$. Let $U$ be the word of the same length at the place $i$ of $q$. Its image is $u$, so
+$d_p(u,i)\le d_q(U,i)$. If $|u|\le6$, then $s\le3$ by \eqref{eq:s}, and $n\le6+2^3\cdot8=70$ by \eqref{eq:d}, a contradiction. So
+$|u|\ge7$, and $d_p(u,i)$ is even. Since the letters of $q$ are determined by the letters of $p$ and the parity of their places,
+$U$ occurs in $q$ at the place $i+d_p(u,i)$, and therefore $d_q(U,i)=d_p(u,i)$. By Lemma~\ref{lem:return}, $q$ has a closed factor of
+length $|U|+d_q(U,i)=n$, and the claim follows from (a).
+\end{proof}
+
+\section{Programs}\label{sec:programs}
+
+Two programs in Python accompany this paper as ancillary files. They need no other packages, and the proofs do not use them. The
+program \file{verify.py} counts closed factors directly from the definition. It confirms Theorem~\ref{thm:main} for six pairs
+$(k,T)$ with $k\le4$ and all lengths up to $T^2$ or $T^3$, and the statement on the Cantor word for $n\le243$. It finds that the
+lengths $n$ with $2\le n\le280$ without a closed factor of $q$ are exactly those with $2^j\le n\le2^j+2^{j-4}$. For $p$ they are
+$18$ and those with $2^j\le n\le2^j+2^{j-4}$ and $j\ge5$. The program \file{second\_check.py} shares no code with the first one. It
+tests the lemmas and the steps of the proofs, and it compares the automaton of \cite[Figure 1]{SS} with its description after
+Theorem~\ref{thm:pq} for all $n<2^{16}$.
+
+\section{What remains open}\label{sec:open}
+
+\begin{enumerate}
+\item[1.] The words of Theorem~\ref{thm:main} have $k+1$ letters. For which $k$ is there an aperiodic pure morphic word $x$ on two
+letters with $\liminf\Cl_x(n)=k$?
+\item[2.] They are not uniformly recurrent, because they contain arbitrarily long powers of $b_1$. Is there for every $k\ge1$ a
+uniformly recurrent pure morphic word $x$ with $\liminf\Cl_x(n)=k$? For $k=0$ the word $q$ is one, since $d_q(U,i)<16\,|U|$ by
+\eqref{eq:s} and \eqref{eq:d}.
+\item[3.] Which sets $S$ of positive integers satisfy $\limsup_{n\in S}\Cl_x(n)=+\infty$ for every aperiodic word $x$? Syndetic sets
+do by the theorem of Parshina and Postic, and some thick sets do not. We do not know whether a set that is not syndetic can have
+this property.
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{Fici}
+G. Fici, A classification of trapezoidal words, in: \emph{Proceedings 8th International Conference Words 2011}, Electron. Proc.
+Theor. Comput. Sci. \textbf{63} (2011), 129-137. \href{https://arxiv.org/abs/1108.3629}{arXiv:1108.3629}.
+
+\bibitem{PP}
+O. Parshina and M. Postic, Open and closed complexity of infinite words, preprint, version 3, 3 January 2023.
+\href{https://arxiv.org/abs/2005.06254v3}{arXiv:2005.06254v3}.
+
+\bibitem{PZ}
+O. Parshina and L. Q. Zamboni, Open and closed factors in Arnoux-Rauzy words, \emph{Adv. in Appl. Math.} \textbf{107} (2019),
+22-31. \href{https://arxiv.org/abs/1810.05472}{arXiv:1810.05472}.
+
+\bibitem{SS}
+L. Schaeffer and J. Shallit, Closed, palindromic, rich, privileged, trapezoidal, and balanced words in automatic sequences,
+\emph{Electron. J. Combin.} \textbf{23} (2016), no. 1, P1.25. \href{https://doi.org/10.37236/5752}{doi:10.37236/5752},
+\href{https://arxiv.org/abs/1508.02074}{arXiv:1508.02074}.
+
+\end{thebibliography}
+
+\end{document}

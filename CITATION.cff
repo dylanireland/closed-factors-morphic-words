@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Closed factors of morphic words and two questions of Parshina and Postic"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  A finite word is closed if it is a letter or has a border that occurs in it exactly twice. Parshina and Postic asked
+  whether for every k there is an aperiodic pure morphic word for which k is the lower limit of the number of closed
+  factors of length n, and whether their theorem on syndetic sets of lengths remains true for piecewise syndetic sets.
+  This repository has a paper that answers the first question with yes for every k >= 1, shows that the negative answer
+  to the second one follows from a theorem of Schaeffer and Shallit of 2016, and gives two other proofs of it. Two
+  programs check the statements for short lengths. Not peer reviewed. The programs are under the MIT License. The paper
+  and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - combinatorics on words
+  - closed word
+  - morphic word
+  - paperfolding word
+  - return word
