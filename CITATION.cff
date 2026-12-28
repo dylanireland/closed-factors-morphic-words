@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.10464"
 license: MIT
 abstract: >-
   A finite word is closed if it is a letter or has a border that occurs in it exactly twice. Parshina and Postic asked

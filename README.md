@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10464](https://hexagonmath.org/2612.10464).
 
 Take an endless row of letters and cut out a piece of it. The piece is called closed if it is a single letter,
 or if some shorter piece stands at its beginning and at its end and nowhere else inside. O. Parshina and
