@@ -73,8 +73,7 @@ compares the numbers with the statements of the paper. It does this for six rule
     python3 second_check.py
 
 This takes about a quarter of a minute. It shares no code with the first program, tests the steps of the proofs, and
-compares the published automaton with the rule above for all lengths below 65536. Both programs run on GitHub after
-every change.
+compares the published automaton with the rule above for all lengths below 65536.
 
 The programs only cover small cases. That the statements hold for all lengths rests on the proofs, which do not use
 them.
