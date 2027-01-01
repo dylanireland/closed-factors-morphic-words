@@ -84,7 +84,7 @@ them.
   Cantor word with the rule a -> aba, b -> bbb.
 - Schaeffer and Shallit [2] found the automaton for the paperfolding word with a computer program that proves
   theorems. The negative answer to the second question follows from it.
-- Parshina and Zamboni [3] remarked that no piece of the row of four letters is closed if its length is a power of 2.
+- Parshina and Zamboni [3] remarked that no piece of the row of four letters is closed if its length is a power of 2 greater than 1.
   This is the example for k = 0.
 
 How the work was made is stated in the Acknowledgments of the paper.
